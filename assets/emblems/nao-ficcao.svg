@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="Emblema do Mundo Não-Ficção: globo com meridianos sobre um livro aberto, com páginas voando">
+<title>Emblema do Mundo Não-Ficção: globo com meridianos sobre um livro aberto, com páginas voando</title>
+<style>.tw{animation:tw 3.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boat{transform-box:view-box;transform-origin:50% 72%;animation:rock 7s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleY(.8)}to{transform:scaleY(1.25)}}
+.fly{animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-6px,2px)}}
+.glow{animation:gl 4s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<filter id="g" x="-4%" y="-4%" width="108%" height="108%">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="s"/>
+<feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -10 6.75" result="h"/>
+<feComposite in="d" in2="h" operator="in"/></filter>
+<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="3" stroke="#000" stroke-width=".8" opacity=".3"/></pattern>
+</defs>
+<g filter="url(#g)">
+<line x1="154.0" y1="84.0" x2="168.0" y2="84.0" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="150.7" y1="102.5" x2="175.2" y2="111.4" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="141.4" y1="118.7" x2="152.1" y2="127.7" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="127.0" y1="130.8" x2="140.0" y2="153.3" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="109.4" y1="137.2" x2="111.8" y2="151.0" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="90.6" y1="137.2" x2="86.1" y2="162.8" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="73.0" y1="130.8" x2="66.0" y2="142.9" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="58.6" y1="118.7" x2="38.7" y2="135.4" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="49.3" y1="102.5" x2="36.1" y2="107.3" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="46.0" y1="84.0" x2="20.0" y2="84.0" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="49.3" y1="65.5" x2="36.1" y2="60.7" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="58.6" y1="49.3" x2="38.7" y2="32.6" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="73.0" y1="37.2" x2="66.0" y2="25.1" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="90.6" y1="30.8" x2="86.1" y2="5.2" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="109.4" y1="30.8" x2="111.8" y2="17.0" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="127.0" y1="37.2" x2="140.0" y2="14.7" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="141.4" y1="49.3" x2="152.1" y2="40.3" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/><line x1="150.7" y1="65.5" x2="175.2" y2="56.6" stroke="#f3e2c3" stroke-width="1.5" stroke-linecap="round" opacity=".6"/>
+<circle cx="100" cy="84" r="46" fill="#f26a21"/>
+<path d="M100 38a46 46 0 0 1 0 92a34 46 0 0 0 0-92z" fill="url(#hatch)"/>
+<clipPath id="gl"><circle cx="100" cy="84" r="46"/></clipPath>
+<g clip-path="url(#gl)">
+<path d="M70 66q8-12 22-8q8 7-2 14q-8 6-16 3q-8-3-4-9z" fill="#b8381a"/>
+<path d="M106 82q12-8 22 2q6 12-4 22q-10 8-14-2q-5-10-4-22z" fill="#b8381a"/>
+<path d="M78 98q10-2 12 8q-3 10-12 8q-8-6 0-16z" fill="#b8381a"/>
+<g fill="none" stroke="#f3e2c3" stroke-width="1.4" opacity=".85"><ellipse cx="100" cy="84" rx="22" ry="46"/><ellipse cx="100" cy="84" rx="38" ry="46"/><path d="M100 36V132M52 84H148M56 62Q100 70 144 62M56 106Q100 98 144 106"/></g></g>
+<circle cx="100" cy="84" r="46" fill="none" stroke="#f3e2c3" stroke-width="2.4"/>
+<g transform="translate(36 48) rotate(-20)"><rect x="-10" y="-7" width="20" height="14" fill="#f3e2c3"/><path d="M-7 -3H7M-7 0H7M-7 3H3" stroke="#0c1a2e" stroke-width=".9" opacity=".5"/></g><g transform="translate(166 56) rotate(18)"><rect x="-10" y="-7" width="20" height="14" fill="#f3e2c3"/><path d="M-7 -3H7M-7 0H7M-7 3H3" stroke="#0c1a2e" stroke-width=".9" opacity=".5"/></g><g transform="translate(152 20) rotate(30)"><rect x="-10" y="-7" width="20" height="14" fill="#f3e2c3"/><path d="M-7 -3H7M-7 0H7M-7 3H3" stroke="#0c1a2e" stroke-width=".9" opacity=".5"/></g>
+<path d="M14 156Q60 140 100 156Q140 140 186 156V194Q140 178 100 194Q60 178 14 194Z" fill="#144560"/>
+<path d="M22 150Q60 134 100 150V186Q60 170 22 186Z" fill="#f3e2c3"/><path d="M178 150Q140 134 100 150V186Q140 170 178 186Z" fill="#e6d2ab"/>
+<path d="M28 158 Q58 144 94 158" stroke="#0c1a2e" stroke-width="1.3" fill="none" opacity=".5"/><path d="M28 165 Q58 151 94 165" stroke="#0c1a2e" stroke-width="1.3" fill="none" opacity=".5"/><path d="M28 172 Q58 158 94 172" stroke="#0c1a2e" stroke-width="1.3" fill="none" opacity=".5"/><path d="M28 179 Q58 165 94 179" stroke="#0c1a2e" stroke-width="1.3" fill="none" opacity=".5"/>
+<path d="M118 172Q130 160 142 170T166 164" stroke="#f26a21" stroke-width="1.6" stroke-dasharray="2.5 3" fill="none" stroke-linecap="round"/>
+<path d="M162 160l6 6m0-6l-6 6" stroke="#e8431c" stroke-width="2" stroke-linecap="round"/>
+<path d="M114 156v10M122 154v12" stroke="#0c1a2e" stroke-width="1.3" opacity=".4"/>
+<path d="M100 150V188" stroke="#144560" stroke-width="1.6"/>
+<path d="M96 180V198L100 193L104 198V180Z" fill="#f26a21"/>
+</g>
+<g>
+<path class="tw" style="--d:0.6s" d="M26 96L27.1 98.9L30 100L27.1 101.1L26 104L24.9 101.1L22 100L24.9 98.9Z" fill="#f3e2c3"/><path class="tw" style="--d:1.4s" d="M176 100L177.1 102.9L180 104L177.1 105.1L176 108L174.9 105.1L172 104L174.9 102.9Z" fill="#f3e2c3"/><circle class="tw" style="--d:0.2s" cx="20" cy="30" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:1.7s" cx="184" cy="36" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:2.2s" cx="60" cy="16" r="1.2" fill="#f3e2c3"/><circle class="tw" style="--d:0.9s" cx="142" cy="10" r="1.2" fill="#f3e2c3"/>
+</g>
+</svg>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explorador de Mundos da FEFICC</title>
+<meta name="description" content="Explorador de Mundos da FEFICC: 5 mundos, 1 missão, infinitas histórias.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="assets/emblems/sci-fi.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Filtros SVG: tinta irregular (rough) e impressão desgastada (worn) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="worn" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="speck"/>
+      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.5" result="holes"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n2"/>
+      <feDisplacementMap in="SourceGraphic" in2="n2" scale="4" result="disp"/>
+      <feComposite in="disp" in2="holes" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<noscript><p style="position:fixed;z-index:99;inset:auto 16px 16px;margin:0;padding:12px;background:#f3e2c3;color:#070b14;font:600 16px sans-serif">Ative o JavaScript para explorar os mundos da FEFICC.</p></noscript>
+
+<main id="app">
+
+  <!-- ============ TELA 1: ABERTURA ============ -->
+  <section id="screen-intro" class="screen" aria-labelledby="intro-title">
+    <div class="stage" id="stage" data-layout="landscape">
+
+      <div class="deco deco--red" data-deco="red" aria-hidden="true"></div>
+      <div class="deco deco--ringed" data-deco="ringed" aria-hidden="true"></div>
+      <div class="deco deco--moon" data-deco="moon" aria-hidden="true"></div>
+      <i class="comet c1" aria-hidden="true"></i><i class="comet c2" aria-hidden="true"></i>
+
+      <svg class="arcs" id="arcs" aria-hidden="true" focusable="false"></svg>
+
+      <div class="portal" id="portal" aria-hidden="true">
+        <div class="portal__glow"></div>
+        <div class="portal__layer l1"><svg viewBox="0 0 400 400"><g filter="url(#rough)" fill="none" stroke-linecap="round">
+          <circle cx="200" cy="200" r="168" stroke="#f3e2c3" stroke-width="20" stroke-dasharray="250 38 130 26 340 52 190 22"/>
+          <circle cx="204" cy="197" r="178" stroke="#ff5a24" stroke-width="5" stroke-dasharray="90 30 200 60 40 80"/></g></svg></div>
+        <div class="portal__layer l2"><svg viewBox="0 0 400 400"><g filter="url(#rough)" fill="none" stroke-linecap="round">
+          <circle cx="200" cy="200" r="146" stroke="#f3e2c3" stroke-width="26" stroke-dasharray="170 16 260 34 110 18 220 24"/>
+          <circle cx="197" cy="203" r="130" stroke="#ff7a3d" stroke-width="8" stroke-dasharray="120 24 60 40 260 30"/></g></svg></div>
+        <div class="portal__layer l3"><svg viewBox="0 0 400 400"><g filter="url(#rough)" fill="none" stroke-linecap="round">
+          <circle cx="200" cy="200" r="116" stroke="#ff5a24" stroke-width="14" stroke-dasharray="200 30 90 20 310 40"/>
+          <circle cx="198" cy="203" r="106" stroke="#f3e2c3" stroke-width="9" stroke-dasharray="80 18 160 26 40 30 220 20"/></g></svg></div>
+        <div class="portal__layer l4"><svg viewBox="0 0 400 400"><g filter="url(#rough)" fill="none" stroke-linecap="round">
+          <circle cx="200" cy="200" r="96" stroke="#1e6f8e" stroke-width="5" stroke-dasharray="50 20 120 40"/>
+          <circle cx="200" cy="200" r="91" stroke="#f3e2c3" stroke-width="3" stroke-dasharray="20 30 80 50"/></g></svg></div>
+        <div class="portal__core"><svg viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="86" fill="#04060b"/>
+          <circle cx="200" cy="200" r="86" fill="none" stroke="#ff5a24" stroke-width="2" opacity=".7"/>
+          <circle cx="160" cy="165" r="1.6" fill="#f3e2c3"/><circle cx="238" cy="150" r="1.2" fill="#f3e2c3"/><circle cx="246" cy="232" r="1.8" fill="#f3e2c3"/><circle cx="168" cy="240" r="1.2" fill="#f3e2c3"/>
+          <circle cx="200" cy="200" r="30" fill="#ff4a22" opacity=".18"/>
+          <path class="core-star" d="M200 150L206 194L250 200L206 206L200 250L194 206L150 200L194 194Z" fill="#ff4a22"/></svg></div>
+      </div>
+
+      <div id="worlds" aria-hidden="true"></div>
+      <div id="islets" aria-hidden="true"></div>
+
+      <div class="ground" id="ground" aria-hidden="true">
+        <svg id="terrain" viewBox="0 0 1600 420"></svg>
+        <div class="ground__fill" id="ground-fill"></div>
+      </div>
+
+      <div class="astro" id="astro" role="img" aria-label="Astronauta visto de costas, parado sobre rochas, diante de um grande portal luminoso"></div>
+
+      <header class="title-block" id="title-block">
+        <h1 class="title" id="intro-title"><span class="line">EXPLORAD<span class="o">O<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#title-planet"/></svg></span>R</span> <span class="line">DE MUNDOS</span></h1>
+        <p style="margin:0"><span class="ribbon">DA FEFICC</span></p>
+      </header>
+
+      <p class="tag tag--impact" id="tag-impact"><span class="ln">5 MUNDOS.</span> <span class="ln">1 MISSÃO.</span> <span class="ln">INFINITAS HISTÓRIAS.</span></p>
+      <p class="tag tag--comp" id="tag-comp"><span class="ln">LER TAMBÉM É UMA</span> <span class="ln">FORMA DE EXPLORAR.</span></p>
+
+      <div class="cta-wrap" id="cta-wrap"><button class="btn btn--solid cta" id="cta" type="button">COMEÇAR A EXPLORAÇÃO</button></div>
+
+      <div class="brand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="currentColor"/></svg>FEFICC</div>
+    </div>
+  </section>
+
+  <!-- ============ TELA: FASE JOGÁVEL ============ -->
+  <section id="screen-game" class="screen game" hidden aria-labelledby="game-title">
+    <h2 class="sr-only" id="game-title" tabindex="-1" data-focus>Fase de exploração espacial</h2>
+    <canvas id="game-canvas" role="application" aria-label="Área de exploração. Use as setas ou WASD para andar e E ou Espaço para interagir."></canvas>
+
+    <div class="ghud">
+      <div class="ghud__left">
+        <button class="gbtn" type="button" data-go="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>PORTAL</button>
+        <button class="gbtn" type="button" data-go="select">MUNDOS</button>
+        <button class="gbtn gbtn--pass" type="button" id="g-passport" hidden aria-label="Abrir meu Passaporte Literário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg><span>PASSAPORTE</span></button>
+      </div>
+      <div class="ghud__right" role="group" aria-label="Itens coletados">
+        <div class="gstat" id="g-coins" title="Moedas"><span class="gstat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5a24"/><circle cx="12" cy="12" r="7" fill="#f3e2c3"/><path d="M12 6l1.3 4.7L18 12l-4.700 1.300L12 18l-1.300-4.700L6 12l4.700-1.300z" fill="#e03a1a"/></svg></span><span class="sr-only">Moedas:</span><span id="g-coins-n">0/11</span></div>
+        <div class="gstat" id="g-disc" title="Descobertas"><span class="gstat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l7 10-7 10-7-10z" fill="#f3e2c3"/><path d="M12 6l3.500 6-3.500 6-3.500-6z" fill="#2a86ad"/><path d="M12 9l1.600 3-1.600 3-1.600-3z" fill="#ff5a24"/></svg></span><span class="sr-only">Descobertas:</span><span id="g-disc-n">0/5</span></div>
+        <div class="gstat gstat--ship" id="g-ship" data-state="locked" title="Nave da FEFICC"><span class="gstat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1c3 3 4.500 7 4.500 12l-2 2h-5l-2-2C7.500 8 9 4 12 1z" fill="#f3e2c3"/><circle cx="12" cy="9" r="2" fill="#144560"/><path d="M7.500 12L3 19l5-1.500zM16.500 12l4.500 7-5-1.500z" fill="#ff5a24"/></svg></span><span class="sr-only">Nave:</span><span id="g-ship-n" class="gstat__txt">BLOQUEADA</span></div>
+      </div>
+      <p class="gobj" id="g-objective"></p>
+    </div>
+    <p class="ghint" id="g-hint" hidden></p>
+    <p class="gtoast" id="g-toast" role="status" hidden></p>
+    <div class="gflash" id="g-flash" aria-hidden="true"></div>
+    <p class="gprompt" id="g-prompt" hidden>PRESSIONE <kbd>E</kbd> OU <kbd>ESPAÇO</kbd> PARA INTERAGIR</p>
+
+    <div class="joy" id="joy" aria-hidden="true"><div class="joy__base"><i class="joy__t t-n"></i><i class="joy__t t-e"></i><i class="joy__t t-s"></i><i class="joy__t t-w"></i></div><div class="joy__knob"></div></div>
+    <button class="gact" id="g-act" type="button" hidden>INTERAGIR</button>
+    <div class="sr-only" id="g-live" aria-live="polite" role="status"></div>
+
+    <div class="gpanel" id="gpanel" role="dialog" aria-modal="true" aria-labelledby="gpanel-title" hidden>
+      <div class="gpanel__box">
+        <span class="banner" id="gpanel-banner">ARTEFATO ENCONTRADO</span>
+        <svg class="gpanel__gem" viewBox="0 0 80 100" aria-hidden="true"><g stroke="#f3e2c3" stroke-width="2" opacity=".6"><path d="M40 6V0M12 30L6 24M68 30l6-6M6 52H0M74 52h6"/></g><path d="M40 8l30 44-30 44L10 52z" fill="#f3e2c3"/><path d="M40 22l18 30-18 30-18-30z" fill="#2a86ad"/><path d="M40 36l8 16-8 16-8-16z" fill="#ff5a24"/></svg>
+        <h3 id="gpanel-title">Uma pergunta aguarda</h3>
+        <p id="gpanel-text"></p>
+        <button class="btn btn--solid" id="g-close" type="button" style="--btn-fs:16px">VOLTAR AO JOGO</button>
+      </div>
+    </div>
+
+    <div class="gpanel quiz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="quiz-title" hidden>
+      <div class="quiz__box">
+        <header class="quiz__top"><span class="banner" id="quiz-kicker">ARTEFATO</span>
+          <button type="button" class="quiz__x" id="quiz-x" aria-label="Fechar e voltar ao jogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+        <div class="quiz__prog" id="quiz-prog" role="group" aria-label="Progresso do quiz"></div>
+        <div id="quiz-stage"></div>
+        <div class="sr-only" id="quiz-live" aria-live="polite" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TELA 2: SELEÇÃO ============ -->
+  <section id="screen-select" class="screen sel" hidden aria-labelledby="select-title">
+    <div class="sel__in">
+      <div class="sel__top">
+        <button class="link-back" type="button" data-go="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>VOLTAR AO PORTAL</button>
+        <button class="link-back link-back--base" type="button" data-go="base">BASE FEFICC</button>
+        <button class="link-back" type="button" data-go="game">EXPLORAR O ESPAÇO<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <header class="sel__head">
+        <h2 class="sel__title" id="select-title" tabindex="-1" data-focus>POR QUAL MUNDO COMEÇAR?</h2>
+        <p class="sel__sub">Todos os cinco estão abertos. Escolha o que chamou sua atenção; os outros continuam esperando por você.</p>
+      </header>
+      <nav class="sel__worlds" id="sel-worlds" aria-label="Mundos literários">
+        <svg class="sel__path" id="sel-path" aria-hidden="true" focusable="false"></svg>
+        <ul id="world-list"></ul>
+      </nav>
+      <div class="sel__foot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="currentColor"/></svg>FEFICC</div>
+    </div>
+  </section>
+
+  <!-- ============ BASE FEFICC ============ -->
+  <section id="screen-base" class="screen base" hidden aria-labelledby="base-title">
+    <div class="base__sky" aria-hidden="true"></div>
+    <div class="base__in">
+      <button class="btn btn--line base__back" type="button" data-go="back-base" style="--btn-fs:14px;padding:.8em 1.3em;min-height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>VOLTAR</button>
+      <header class="base__head">
+        <p class="base__kicker">Do outro lado do portal</p>
+        <h2 class="base__title" id="base-title" tabindex="-1" data-focus>BASE FEFICC</h2>
+        <p class="base__sub">A feira por trás desta jornada.</p>
+      </header>
+      <div id="base-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ TELA 3: PAINEL PROVISÓRIO ============ -->
+  <section id="screen-world" class="screen wp" hidden aria-labelledby="world-title">
+    <div class="wp__sky" aria-hidden="true"></div>
+    <div class="wp__in">
+      <button class="btn btn--line wp__back" id="world-back" type="button" data-go="select" style="--btn-fs:14px;padding:.8em 1.3em;min-height:44px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>VOLTAR À SELEÇÃO</button>
+      <div class="wp__emblem" id="world-art"></div>
+      <div class="wp__text">
+        <p class="wp__kicker" id="world-kicker">Mundo</p>
+        <h2 class="wp__name" id="world-title" tabindex="-1" data-focus></h2>
+        <p class="wp__lead" id="world-lead"></p>
+        <p class="wp__msg" id="world-msg"></p>
+        <button class="btn btn--solid" type="button" data-go="select" style="--btn-fs:15px">VOLTAR À SELEÇÃO</button>
+      </div>
+      <section class="books" id="world-books" aria-labelledby="books-title"></section>
+    </div>
+  </section>
+</main>
+
+<div id="flash" aria-hidden="true"></div>
+
+<!-- símbolo do planeta que substitui o "O" do título -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="title-planet">
+      <g transform="rotate(-24 50 50)"><path d="M8 50a42 11 0 0 1 84 0" fill="none" stroke="#f3e2c3" stroke-width="5"/></g>
+      <circle cx="50" cy="50" r="27" fill="#f26a21"/>
+      <path d="M50 23a27 27 0 0 1 0 54a19 27 0 0 0 0-54z" fill="#c9341a"/>
+      <path d="M28 44q22 8 44 0" stroke="#ff9a63" stroke-width="3" fill="none"/>
+      <g transform="rotate(-24 50 50)"><path d="M8 50a42 11 0 0 0 84 0" fill="none" stroke="#f3e2c3" stroke-width="5"/></g>
+    </g>
+  </defs>
+</svg>
+
+<script src="js/config.js"></script>
+<script src="js/books-config.js"></script>
+<script src="js/base.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game-config.js"></script>
+<script src="js/quiz-config.js"></script>
+<script src="js/astronaut25d.js"></script>
+<script src="js/game-art.js"></script>
+<script src="js/game.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

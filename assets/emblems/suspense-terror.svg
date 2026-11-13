@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="Emblema do Mundo Suspense/Terror: casa assombrada com uma figura na janela diante de uma lua vermelha, corvos e névoa">
+<title>Emblema do Mundo Suspense/Terror: casa assombrada com uma figura na janela diante de uma lua vermelha, corvos e névoa</title>
+<style>.tw{animation:tw 3.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boat{transform-box:view-box;transform-origin:50% 72%;animation:rock 7s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleY(.8)}to{transform:scaleY(1.25)}}
+.fly{animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-6px,2px)}}
+.glow{animation:gl 4s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<filter id="g" x="-4%" y="-4%" width="108%" height="108%">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="s"/>
+<feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -10 6.75" result="h"/>
+<feComposite in="d" in2="h" operator="in"/></filter>
+<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="3" stroke="#000" stroke-width=".8" opacity=".3"/></pattern>
+</defs>
+<g filter="url(#g)">
+<circle cx="100" cy="86" r="64" fill="#e8431c"/>
+<path d="M100 22a64 64 0 0 1 0 128a46 64 0 0 0 0-128z" fill="url(#hatch)"/>
+<path d="M50 46q25-6 50 0t50-2M42 62q29-8 58 0t58-2M40 78q30-8 60 0t60-2M40 94q30-8 60 0t60-2M42 110q29-8 58 0t58-2" stroke="#c2301a" stroke-width="4.5" fill="none" opacity=".85"/>
+<g fill="#0c1a2e">
+<path d="M34 50l7-5l4 5l7-5l4 7l-8 2l-4-4l-6 4z"/>
+<path d="M120 36q5-6 10-1q5-6 10 0q-5 0-10 3q-5-3-10-2z"/><path d="M80 30q4-5 8-1q4-5 8 0q-4 0-8 3q-4-3-8-2z"/><path d="M150 62q4-5 8-1q4-5 8 0q-4 0-8 3q-4-3-8-2z"/></g>
+<g fill="#1e6f8e"><rect x="96" y="76" width="24" height="76"/><polygon points="92,78 108,48 124,78"/><rect x="107" y="34" width="2" height="16"/>
+<rect x="60" y="102" width="40" height="50"/><polygon points="56,104 80,80 104,104"/><rect x="68" y="76" width="7" height="14"/>
+<rect x="116" y="110" width="34" height="42"/><polygon points="112,112 132,92 154,112"/><rect x="84" y="138" width="34" height="14"/><polygon points="84,138 101,128 118,138"/></g>
+<path d="M60 102h40M116 110h34" stroke="#144560" stroke-width="2"/>
+<g class="glow" fill="#ff7a3d"><rect x="103" y="86" width="10" height="14" rx="5"/><rect x="68" y="114" width="8" height="12" rx="4"/><rect x="86" y="114" width="8" height="12" rx="4"/><rect x="122" y="120" width="7" height="11" rx="3.5"/><rect x="137" y="120" width="7" height="11" rx="3.5"/><rect x="70" y="88" width="3" height="5"/></g>
+<g fill="#0c1a2e"><circle cx="108" cy="92" r="2.8"/><path d="M103.500 100q4.500-8 9 0z"/></g>
+<path d="M97 152v-12a8 8 0 0 1 16 0v12z" fill="#0c1a2e"/>
+<g stroke="#1e6f8e" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M30 156V108M30 128l-12-14M30 118l10-12M30 140l-10-8M30 112l-4-12M18 114l-5-6"/><path d="M170 156V108M170 128l12-14M170 118l-10-12M170 140l10-8M170 112l4-12"/></g>
+<g stroke="#144560" stroke-width="2" fill="none"><path d="M44 156V144M52 156V144M60 156V144M140 156V144M148 156V144M156 156V144"/></g>
+<path d="M12 156Q100 142 188 156V172Q100 162 12 172Z" fill="#1e6f8e"/>
+<path d="M18 160q22-6 44 0t44 0t44 0t24-2" stroke="#f3e2c3" stroke-width="2" fill="none" opacity=".28"/><path d="M30 168q30-6 60 0t60 0" stroke="#f3e2c3" stroke-width="1.6" fill="none" opacity=".2"/>
+</g>
+<g>
+<path class="tw" style="--d:0.3s" d="M24 31L25.4 34.6L29 36L25.4 37.4L24 41L22.6 37.4L19 36L22.6 34.6Z" fill="#f3e2c3"/><path class="tw" style="--d:1.4s" d="M178 17L179.4 20.6L183 22L179.4 23.4L178 27L176.6 23.4L173 22L176.6 20.6Z" fill="#f3e2c3"/><circle class="tw" style="--d:0.9s" cx="12" cy="92" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:1.5s" cx="190" cy="102" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:0.2s" cx="60" cy="12" r="1.2" fill="#f3e2c3"/><circle class="tw" style="--d:1.9s" cx="150" cy="8" r="1.2" fill="#f3e2c3"/><g class="glow"><circle cx="176" cy="122" r="1.5" fill="#ff7a3d"/><circle cx="182" cy="122" r="1.5" fill="#ff7a3d"/></g>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400" role="img" aria-label="Emblema do Mundo Romance: casal em um veleiro sob uma lua azul, com um coração desenhado em estrelas">
+<title>Emblema do Mundo Romance: casal em um veleiro sob uma lua azul, com um coração desenhado em estrelas</title>
+<style>.tw{animation:tw 3.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-box:fill-box;transform-origin:center}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.spin{transform-box:view-box;transform-origin:50% 50%;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.boat{transform-box:view-box;transform-origin:50% 72%;animation:rock 7s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 0;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleY(.8)}to{transform:scaleY(1.25)}}
+.fly{animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-6px,2px)}}
+.glow{animation:gl 4s ease-in-out infinite alternate}
+@keyframes gl{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs>
+<filter id="g" x="-4%" y="-4%" width="108%" height="108%">
+<feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="1.5" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="9" result="s"/>
+<feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -10 6.75" result="h"/>
+<feComposite in="d" in2="h" operator="in"/></filter>
+<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="3" stroke="#000" stroke-width=".8" opacity=".3"/></pattern>
+</defs>
+<g filter="url(#g)">
+<circle cx="100" cy="64" r="50" fill="#1e6f8e"/>
+<path d="M100 14a50 50 0 0 1 0 100a36 50 0 0 0 0-100z" fill="url(#hatch)"/>
+<path d="M54 50H146M51 64H149M53 78H147" stroke="#144560" stroke-width="3" opacity=".8"/>
+<circle cx="78" cy="38" r="5" fill="#144560"/><circle cx="122" cy="86" r="4" fill="#144560"/><circle cx="84" cy="90" r="3" fill="#144560"/>
+<path d="M18 156a24 24 0 0 1 24-24h20a22 22 0 0 1 22 22v6H18zM110 160a22 22 0 0 1 22-22h26a24 24 0 0 1 24 24v6H110z" fill="#144560"/>
+<g class="boat"><rect x="97" y="46" width="3" height="90" fill="#0c1a2e"/>
+<path d="M94 56C88 86 78 110 58 132H94Z" fill="#f3e2c3"/>
+<path d="M101 48C105 82 126 108 148 132H101Z" fill="#f26a21"/>
+<path d="M101 72L124 102M101 96L132 122" stroke="#0c1a2e" stroke-width="2" opacity=".55"/>
+<path d="M100 44c-2-5-9-4-8 1c1 4 8 8 8 8s7-4 8-8c1-5-6-6-8-1z" fill="#e8431c"/>
+<g fill="#0c1a2e"><circle cx="71" cy="113" r="3.2"/><circle cx="81" cy="113" r="3.2"/><path d="M67.5 118h7l1.5 14h-10zM77.5 118h7l1.5 14h-10z"/><path d="M75 122l3 1" stroke="#0c1a2e" stroke-width="2"/></g>
+<path d="M54 134H152L140 150H68Z" fill="#0c1a2e"/></g>
+<g fill="#2a86ad"><circle cx="50" cy="160" r="20"/><circle cx="82" cy="164" r="17"/><circle cx="124" cy="166" r="19"/><circle cx="154" cy="160" r="21"/></g>
+<path d="M20 176q20-8 40 0t40 0t40 0t40 0v12H20z" fill="#144560"/>
+<path d="M92 162c-3-4-9-2-7 3c2 3 7 6 7 6s5-3 7-6c2-5-4-7-7-3z" fill="#f26a21" opacity=".85"/>
+</g>
+<g>
+<path d="M30 50C18 42 17 29 25 26C29 25 30 28 30 31C30 28 32 25 36 26C44 29 43 42 30 50Z" fill="none" stroke="#f3e2c3" stroke-width="1.1" stroke-dasharray="1.5 2.6" stroke-linecap="round" opacity=".9"/><path class="tw" style="--d:0.3s" d="M30 28L30.8 30.2L33 31L30.8 31.8L30 34L29.2 31.8L27 31L29.2 30.2Z" fill="#f3e2c3"/><path class="tw" style="--d:1.4s" d="M176 75L177.4 78.6L181 80L177.4 81.4L176 85L174.6 81.4L171 80L174.6 78.6Z" fill="#f3e2c3"/><path class="tw" style="--d:2s" d="M40 82L41.1 84.9L44 86L41.1 87.1L40 90L38.9 87.1L36 86L38.9 84.9Z" fill="#f3e2c3"/><circle class="tw" style="--d:0.7s" cx="18" cy="72" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:1.1s" cx="184" cy="100" r="1.4" fill="#f3e2c3"/><circle class="tw" style="--d:0.2s" cx="158" cy="14" r="1.2" fill="#f3e2c3"/><circle class="tw" style="--d:1.7s" cx="60" cy="16" r="1.2" fill="#f3e2c3"/><g class="fly" fill="none" stroke="#f3e2c3" stroke-width="1.6" stroke-linecap="round"><path d="M150 30q4-5 8 0q4-5 8 0"/><path d="M166 42q3-4 6 0q3-4 6 0"/></g>
+</g>
+</svg>
